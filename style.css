@@ -1,0 +1,430 @@
+/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* 动画 */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(139, 92, 246, 0); }
+}
+
+.animate-fade-in-down {
+    animation: fadeInDown 1s ease-out;
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* 英雄区域 */
+.hero-bg img {
+    transition: transform 20s ease;
+}
+
+.hero-bg:hover img {
+    transform: scale(1.05);
+}
+
+/* 统计卡片 */
+.stat-card {
+    background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+    border-radius: 16px;
+    padding: 24px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(139, 92, 246, 0.1);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(139, 92, 246, 0.15);
+}
+
+.stat-card .stat-icon {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.stat-card .stat-value {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #6d28d9;
+    line-height: 1.2;
+}
+
+.stat-card .stat-label {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+/* 日期导航 */
+.day-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 2px solid #e5e7eb;
+    background: white;
+    color: #4b5563;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.day-nav-btn:hover {
+    border-color: #8b5cf6;
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.day-nav-btn.active {
+    border-color: #7c3aed;
+    background: #7c3aed;
+    color: white;
+}
+
+/* 每日行程卡片 */
+.day-section {
+    padding: 60px 0;
+    position: relative;
+}
+
+.day-section:nth-child(odd) {
+    background: #f9fafb;
+}
+
+.day-section:nth-child(even) {
+    background: white;
+}
+
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.day-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+}
+
+.day-badge.d1 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+.day-badge.d2 { background: linear-gradient(135deg, #2563eb, #60a5fa); }
+.day-badge.d3 { background: linear-gradient(135deg, #059669, #34d399); }
+.day-badge.d4 { background: linear-gradient(135deg, #d97706, #fbbf24); }
+.day-badge.d5 { background: linear-gradient(135deg, #dc2626, #f87171); }
+.day-badge.d6 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+
+.day-route {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    background: #f3f4f6;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+/* 景点卡片 */
+.spot-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+    transition: all 0.4s ease;
+    border: 1px solid #f3f4f6;
+}
+
+.spot-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,0.15);
+}
+
+.spot-card .spot-img {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.spot-card .spot-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.spot-card:hover .spot-img img {
+    transform: scale(1.08);
+}
+
+.spot-card .spot-tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    backdrop-filter: blur(8px);
+}
+
+.spot-tag.nature { background: rgba(5, 150, 105, 0.85); }
+.spot-tag.culture { background: rgba(124, 58, 237, 0.85); }
+.spot-tag.food { background: rgba(220, 38, 38, 0.85); }
+.spot-tag.history { background: rgba(37, 99, 235, 0.85); }
+.spot-tag.leisure { background: rgba(217, 119, 6, 0.85); }
+
+.spot-card .spot-body {
+    padding: 20px;
+}
+
+.spot-card .spot-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 8px;
+}
+
+.spot-card .spot-desc {
+    font-size: 0.875rem;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+/* 时间线样式 */
+.timeline-item {
+    position: relative;
+    padding-left: 36px;
+    padding-bottom: 24px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 12px;
+    top: 8px;
+    bottom: 0;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+.timeline-item:last-child::before {
+    display: none;
+}
+
+.timeline-item .timeline-dot {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid #7c3aed;
+    background: white;
+    z-index: 1;
+}
+
+.timeline-item .timeline-time {
+    font-size: 0.8rem;
+    color: #9ca3af;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+.timeline-item .timeline-content {
+    font-size: 0.95rem;
+    color: #374151;
+    line-height: 1.6;
+}
+
+/* 美食推荐 */
+.food-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 14px;
+    background: #fef2f2;
+    color: #dc2626;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border: 1px solid #fecaca;
+    transition: all 0.2s ease;
+}
+
+.food-tag:hover {
+    background: #dc2626;
+    color: white;
+    border-color: #dc2626;
+}
+
+/* 贴士卡片 */
+.tip-card {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid rgba(217, 119, 6, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.tip-card:hover {
+    transform: translateY(-4px);
+}
+
+.tip-card .tip-icon {
+    font-size: 2.5rem;
+    margin-bottom: 16px;
+}
+
+.tip-card .tip-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 12px;
+}
+
+.tip-card .tip-content {
+    font-size: 0.875rem;
+    color: #78350f;
+    line-height: 1.8;
+}
+
+/* 滚动动画 */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 住宿信息 */
+.hotel-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+    border-radius: 12px;
+    font-size: 0.875rem;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    margin-top: 16px;
+}
+
+/* 驾驶信息 */
+.drive-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #f0fdf4;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .day-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .spot-card .spot-img {
+        height: 180px;
+    }
+    
+    .stat-card {
+        padding: 16px;
+    }
+    
+    .stat-card .stat-value {
+        font-size: 1.5rem;
+    }
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* 图片占位 */
+.img-placeholder {
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    font-size: 3rem;
+}
