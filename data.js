@@ -51,18 +51,16 @@ const tripData = [
             { time: '自然醒', content: '睡到自然醒，吃酒店广式早餐，超丰富' },
             { time: '上午', content: '体验禅修5选1（抄经/打坐/行禅/茶禅/花禅）' },
             { time: '12:00', content: '退房（可和酒店商量延迟退房）' },
-            { time: '12:30', content: '出发前往柳州' },
-            { time: '17:00-18:00', content: '抵达柳州，入住柳州天龙湾璞悦酒店' },
-            { time: '18:30', content: '出门觅食，品尝柳州地道美食' },
-            { time: '19:40+', content: '夜游柳江（南车渡码头，晚7点多/晚8点半）' }
+            { time: '下午5点-6点', content: '才可抵达柳州。入住柳州天龙湾璞悦酒店' },
+            { time: '18:30', content: '出门觅食，品尝柳州地道美食' }
         ],
         spots: [
             {
-                name: '夜游柳江',
-                tag: '自然',
-                tagClass: 'nature',
+                name: '柳州火车站',
+                tag: '交通',
+                tagClass: 'culture',
                 img: 'https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/5c3b0284-b15a-4a12-b2d5-b0201e110c45/ff7e067a5ae447d2b28b380c2e401ee7.png',
-                desc: '柳江夜景被央视点赞，誉为"小香港"。每晚19:40灯光准时亮起，乘坐游船欣赏两岸流光溢彩的城市夜景，文惠桥、红光桥如飞虹横跨江面。'
+                desc: '柳州重要交通枢纽，从新兴自驾约4小时50分可达。'
             },
             {
                 name: '柳州螺蛳粉',
@@ -86,12 +84,13 @@ const tripData = [
         theme: '山水风光 · 工业历史 · 城市全景',
         heroImg: 'https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/a5f9b4da-2fe4-4e43-afa3-6979dd9f3dda/82bacd473b724e1284dbf2246dd26ec9.png',
         timeline: [
-            { time: '早起', content: '特种兵早起，前往龙潭公园' },
-            { time: '上午', content: '游览龙潭公园，游玩需2-3小时' },
-            { time: '12:00', content: '午餐' },
-            { time: '14:00', content: '参观柳州工业博物馆，了解工业名城发展历史' },
-            { time: '17:00', content: '傍晚登马鞍山或蟠龙山俯瞰城市全景' },
-            { time: '19:00', content: '晚餐，继续探索柳州美食' }
+            { time: '特种兵早起', content: '前往参观龙潭公园' },
+            { time: '从市中心驾车约20-30分钟', content: '游玩需2-3小时' },
+            { time: '下午', content: '参观柳州工业博物馆，了解工业名城发展历史；' },
+            { time: '', content: '' },
+            { time: '傍晚登马鞍山或蟠龙山', content: '俯瞰城市全景' },
+            { time: '可以坐游船', content: '夜游柳江（南车渡码头，晚7点多、晚8点半）' },
+            { time: '继续住', content: '柳州天龙湾璞悦酒店' }
         ],
         spots: [
             {
@@ -100,6 +99,13 @@ const tripData = [
                 tagClass: 'nature',
                 img: 'https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/a5f9b4da-2fe4-4e43-afa3-6979dd9f3dda/82bacd473b724e1284dbf2246dd26ec9.png',
                 desc: '国家4A级景区，集喀斯特山水景观、南方少数民族风情文化、亚热带岩溶植物景观于一体。"山青水秀、洞奇石美"，龙潭湖清澈见底。'
+            },
+            {
+                name: '夜游柳江（坐游船）',
+                tag: '自然',
+                tagClass: 'nature',
+                img: 'https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/5c3b0284-b15a-4a12-b2d5-b0201e110c45/ff7e067a5ae447d2b28b380c2e401ee7.png',
+                desc: '柳江夜景被央视点赞，誉为"小香港"。每晚19:40灯光准时亮起，乘坐游船欣赏两岸流光溢彩的城市夜景，文惠桥、红光桥如飞虹横跨江面。'
             },
             {
                 name: '柳州工业博物馆',
@@ -130,12 +136,17 @@ const tripData = [
         theme: '民族风情 · 古街夜市 · 打铁花',
         heroImg: 'https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/7700242b-5d5e-45dd-95e5-ea8243cc17e7/7aeaaedf69ea4f6f870e25c6acc9f1dd.png',
         timeline: [
-            { time: '上午', content: '建议早上休息一下，吃吃喝喝，就出发去南宁' },
-            { time: '可选', content: '柳州鹿寨香桥岩溶国家地质公园（性价比一般，单程约1.5小时）' },
-            { time: '下午', content: '抵达南宁，参观广西民族博物馆' },
-            { time: '18:30', content: '晚餐' },
-            { time: '19:30', content: '南宁夜生活：三街两巷 → 畅游阁' },
-            { time: '可选', content: '打铁花表演' }
+            { time: '可选', content: '但性价比一般——柳州鹿寨香桥岩溶国家地质公园' },
+            { time: '从柳州市区出发，单程约1.5小时', content: '游玩需3~4小时' },
+            { time: '', content: '' },
+            { time: '建议，早上休息一下吃吃喝喝', content: '就出发去南宁。' },
+            { time: '🔴 可以去茶麸洗头后', content: '再出发' },
+            { time: '', content: '' },
+            { time: '下午到南宁：', content: '' },
+            { time: '', content: '广西民族博物馆（已预约、提前确认上上午的预约可否下午入场）' },
+            { time: '晚上南宁夜生活', content: '三街两巷→畅游阁' },
+            { time: '可选', content: '打铁花表演' },
+            { time: '晚上住', content: '南宁会展豪生大酒店' }
         ],
         spots: [
             {
@@ -153,7 +164,7 @@ const tripData = [
                 desc: '承载古邕州最厚重的历史记忆，始于宋代的街区。青砖青瓦清水墙的仿古建筑，夜幕降临华灯初上，市井气息扑面而来。'
             }
         ],
-        hotel: '南宁酒店',
+        hotel: '南宁会展豪生大酒店',
         foods: []
     },
     {
@@ -167,7 +178,8 @@ const tripData = [
         theme: '生态绿肺 · 自然花海',
         heroImg: 'https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/f202cc1f-a1d8-4e53-91e5-8cd426fe2ea5/75e6617b56ed4597b7a8442bbcf0ce68.png',
         timeline: [
-            { time: '早起', content: '特种兵早起，前往青秀山' },
+            { time: '无早，带面包', content: '' },
+            { time: '特种兵早起', content: '青秀山' },
             { time: '上午', content: '游览青秀山风景区，赏花观景' },
             { time: '12:00', content: '午餐' },
             { time: '下午', content: '自由活动，逛逛南宁' },
@@ -197,11 +209,9 @@ const tripData = [
         theme: '古迹探访 · 归途',
         heroImg: 'https://zhiyan-ai-agent-with-1258344702.cos.ap-guangzhou.tencentcos.cn/copilot/b6c6a800-89d0-4506-9794-564d4800cfdc/84f154c074354ffeaa9f1d0b0f71c899.png',
         timeline: [
-            { time: '上午', content: '罗定半日游：参观罗定学宫' },
-            { time: '上午', content: '游览罗定文塔' },
-            { time: '11:30', content: '或吃吃喝喝逛逛' },
-            { time: '下午', content: '出发回深圳，全程约3小时+' },
-            { time: '傍晚', content: '抵达深圳，结束愉快的旅程 🎉' }
+            { time: '上午', content: '罗定半日游：罗定学宫、罗定文塔转转' },
+            { time: '', content: '或吃吃喝喝逛逛' },
+            { time: '下午', content: '可出发回深圳' }
         ],
         spots: [
             {
